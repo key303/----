@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex align-items-center gap-3 mb-4">
+    <div
+        style="background: var(--text-main); color: white; width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; box-shadow: 0 4px 10px rgba(30, 41, 59, 0.3);">
+        <i class="fa-solid fa-book-medical"></i>
+    </div>
+    <div>
+        <h1 class="mb-1" style="border: none; padding: 0; text-align: left;">疾病知识库管理</h1>
+        <p class="text-muted mb-0">维护和更新系统的医疗知识库，以支持更精准的AI初步研判。</p>
+    </div>
+</div>
+
+<div class="row" style="display: flex; flex-wrap: wrap; gap: 1.5rem; flex-direction: row-reverse;">
+    <!-- 右侧/上侧：添加新知识表单 -->
+    <div class="col" style="flex: 0 0 400px;">
+        <div class="card mb-4" style="border-top: 4px solid var(--success); position: sticky; top: 100px;">
+            <div class="card-header bg-transparent border-0 pb-0">
+                <h3 style="font-size: 1.1rem; color: var(--success); margin-bottom: 0;">
+                    <i class="fa-solid fa-notes-medical"></i> 录入新疾病知识
+                </h3>
+            </div>
+            <div class="card-body">
+                <form method="post" action="{{ url_for('admin.manage_knowledge') }}"
+                    style="max-height: 70vh; overflow-y: auto; padding-right: 10px;">
+                    <input type="hidden" name="action" value="add">
+                    <div class="form-group mb-3">
+                        <label for="name" class="form-label text-muted">疾病名称 <span class="text-danger">*</span></label>
+                        <input type="text" id="name" name="name" class="form-control" required placeholder="例如：流行性感冒">
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="category" class="form-label text-muted">所属分类 <span
+                                class="text-danger">*</span></label>
+                        <select id="category" name="category" class="form-control">
+                            <option value="呼吸系统">🫁 呼吸系统</option>
+                            <option value="消化系统">🫘 消化系统</option>
+                            <option value="神经系统">🧠 神经系统</option>
+                            <option value="心血管系统">❤️ 心血管系统</option>
+                            <option value="内分泌系统">🩸 内分泌系统</option>
+                            <option value="皮肤科">✋ 皮肤科</option>
+                            <option value="五官科">👁️ 五官科</option>
+                            <option value="其他">⚪ 其他</option>
+                        </select>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="description" class="form-label text-muted">疾病基本描述</label>
+                        <textarea id="description" name="description" class="form-control" rows="2"></textarea>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="symptoms" class="form-label text-muted">典型症状表现</label>
+                        <textarea id="symptoms" name="symptoms" class="form-control" rows="2"></textarea>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="causes" class="form-label text-muted">常见病因</label>
+                        <textarea id="causes" name="causes" class="form-control" rows="2"></textarea>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="prevention" class="form-label text-muted">预防干预措施</label>
+                        <textarea id="prevention" name="prevention" class="form-control" rows="2"></textarea>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="treatment" class="form-label text-muted">推荐治疗方法</label>
+                        <textarea id="treatment" name="treatment" class="form-control" rows="2"></textarea>
+                    </div>
+                    <div class="form-group mb-4">
+                        <label for="emergency_care" class="form-label text-muted">突发急救指导</label>
+                        <textarea id="emergency_care" name="emergency_care" class="form-control" rows="2"
+                            placeholder="如有突发急救情况应如何处理"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100"
+                        style="background-color: var(--success); border-color: var(--success);">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> 录入系统
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 左侧/下侧：已录入知识列表 -->
+    <div class="col" style="flex: 1; min-width: 0;">
+        <div class="card mb-4" style="border-top: 4px solid var(--primary-blue);">
+            <div class="card-header bg-transparent border-0 d-flex align-items-center justify-content-between">
+                <div style="font-weight: 500;"><i class="fa-solid fa-list-ol text-primary"></i> 知识库条目</div>
+                <span class="badge"
+                    style="background: #e0f2fe; color: #0284c7; padding: 0.25rem 0.5rem; border-radius: 12px;">共 {{
+                    knowledge_list|length }} 条</span>
+            </div>
+            <div class="card-body" style="padding: 0;">
+                <div class="table-wrapper" style="margin: 0; border: none; border-radius: 0;">
+                    <table class="table mb-0">
+                        <thead style="background-color: #f8fafc;">
+                            <tr>
+                                <th>#ID</th>
+                                <th>疾病名称</th>
+                                <th>分类属性</th>
+                                <th class="text-center">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for knowledge in knowledge_list %}
+                            <tr>
+                                <td class="text-muted">{{ knowledge.id }}</td>
+                                <td style="font-weight: 500; color: var(--primary-blue);">{{ knowledge.name }}</td>
+                                <td><span class="badge"
+                                        style="background:#f1f5f9; color:#475569; padding:0.25rem 0.5rem; border-radius:4px;">{{
+                                        knowledge.category }}</span></td>
+                                <td class="text-center" style="white-space: nowrap;">
+                                    <a href="{{ url_for('admin.edit_knowledge', knowledge_id=knowledge.id) }}"
+                                        class="btn btn-sm btn-outline" title="编辑条目">
+                                        <i class="fa-regular fa-pen-to-square"></i> 编辑
+                                    </a>
+                                    <form method="post" action="{{ url_for('admin.manage_knowledge') }}"
+                                        style="display: inline-block; margin-left: 0.25rem;">
+                                        <input type="hidden" name="action" value="delete">
+                                        <input type="hidden" name="knowledge_id" value="{{ knowledge.id }}">
+                                        <button type="submit" class="btn btn-sm btn-outline"
+                                            style="color: var(--danger); border-color: var(--danger);"
+                                            onclick="return confirm('确定要删除疾病【{{ knowledge.name }}】的关联知识吗？所有此疾病关联的诊断信息可能受到影响。')"
+                                            title="删除条目">
+                                            <i class="fa-regular fa-trash-can"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="text-center mt-4 mb-5">
+    <a href="{{ url_for('admin.home') }}" class="btn btn-outline">
+        <i class="fa-solid fa-arrow-left"></i> 返回主页
+    </a>
+</div>
+{% endblock %}

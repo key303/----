@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex align-items-center gap-3 mb-4">
+    <div
+        style="background: var(--ai-cyan); color: white; width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; box-shadow: 0 4px 10px rgba(14, 165, 233, 0.3);">
+        <i class="fa-regular fa-comment-dots"></i>
+    </div>
+    <div>
+        <h1 class="mb-1" style="border: none; padding: 0; text-align: left;">待回复咨询</h1>
+        <p class="text-muted mb-0">处理学生提交的在线健康咨询问题。</p>
+    </div>
+</div>
+
+{% if consultations %}
+<div class="card mb-4" style="border-top: 4px solid var(--ai-cyan);">
+    <div class="card-header bg-transparent border-0 d-flex align-items-center justify-content-between">
+        <div style="font-weight: 500;"><i class="fa-solid fa-list-ul text-primary"></i> 咨询列表</div>
+        <span class="badge" style="background: #e0f2fe; color: #0284c7; padding: 0.25rem 0.5rem; border-radius: 12px;">共
+            {{ consultations|length }} 条</span>
+    </div>
+    <div class="card-body" style="padding: 0;">
+        <div class="table-wrapper" style="margin: 0; border: none; border-radius: 0;">
+            <table class="table">
+                <thead style="background-color: #f8fafc;">
+                    <tr>
+                        <th>咨询 ID</th>
+                        <th>学生 ID</th>
+                        <th>提交时间</th>
+                        <th>问题摘要</th>
+                        <th class="text-center">操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for consultation in consultations %}
+                    <tr>
+                        <td class="text-muted">#{{ consultation.id }}</td>
+                        <td style="font-weight: 500;"><i class="fa-solid fa-user-graduate text-muted"></i> {{
+                            consultation.student_id }}</td>
+                        <td>{{ consultation.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td style="max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"
+                            title="{{ consultation.question }}">{{ consultation.question[:50] }}{% if
+                            consultation.question|length > 50 %}...{% endif %}</td>
+                        <td class="text-center">
+                            <a href="{{ url_for('doctor.reply_consultation', consultation_id=consultation.id) }}"
+                                class="btn btn-sm btn-outline"
+                                style="border-color: var(--ai-cyan); color: var(--ai-cyan);">
+                                <i class="fa-solid fa-reply"></i> 回复
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="card mb-4" style="border: 1px dashed var(--border-color); background-color: #f8fafc;">
+    <div class="card-body text-center py-5">
+        <i class="fa-regular fa-face-smile text-muted mb-3" style="font-size: 3rem; opacity: 0.5;"></i>
+        <h4 style="color: var(--text-main);">暂无待回复咨询</h4>
+        <p class="text-muted mb-0">所有学生的在线咨询均已处理完毕。</p>
+    </div>
+</div>
+{% endif %}
+
+<div class="text-center mt-4 mb-5">
+    <a href="{{ url_for('doctor.home') }}" class="btn btn-outline">
+        <i class="fa-solid fa-arrow-left"></i> 返回主页
+    </a>
+</div>
+{% endblock %}

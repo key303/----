@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex align-items-center gap-3 mb-4">
+    <div
+        style="background: var(--text-main); color: white; width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; box-shadow: 0 4px 10px rgba(30, 41, 59, 0.3);">
+        <i class="fa-solid fa-list-check"></i>
+    </div>
+    <div>
+        <h1 class="mb-1" style="border: none; padding: 0; text-align: left;">系统运行日志</h1>
+        <p class="text-muted mb-0">监控系统的实时运行状态及各模块的活动记录。</p>
+    </div>
+</div>
+
+<div class="card mb-4" style="border-top: 4px solid var(--primary-blue);">
+    <div class="card-header bg-transparent border-0 pb-0">
+        <h3 style="font-size: 1.1rem; color: var(--text-main); margin-bottom: 0;">
+            <i class="fa-solid fa-gauge-high text-primary"></i> 核心性能指标
+        </h3>
+    </div>
+    <div class="card-body">
+        {% if metrics %}
+        <div class="metrics-grid"
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+            <div class="metric-item border-0 text-center"
+                style="background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
+                <i class="fa-solid fa-server text-primary mb-2" style="font-size: 1.8rem; opacity: 0.8;"></i>
+                <h3 style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 0.5rem; font-weight: 500;">总请求处理
+                </h3>
+                <p style="font-size: 1.8rem; font-weight: 700; color: var(--primary-blue); margin: 0;">{{
+                    metrics.requests }}</p>
+            </div>
+            <div class="metric-item border-0 text-center"
+                style="background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%); padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
+                <i class="fa-solid fa-circle-exclamation text-danger mb-2" style="font-size: 1.8rem; opacity: 0.8;"></i>
+                <h3 style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 0.5rem; font-weight: 500;">累计异常
+                </h3>
+                <p style="font-size: 1.8rem; font-weight: 700; color: var(--danger); margin: 0;">{{ metrics.errors }}
+                </p>
+            </div>
+            <div class="metric-item border-0 text-center"
+                style="background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%); padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
+                <i class="fa-solid fa-robot text-purple mb-2"
+                    style="font-size: 1.8rem; opacity: 0.8; color: var(--ai-purple);"></i>
+                <h3 style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 0.5rem; font-weight: 500;">
+                    AI诊断调用量</h3>
+                <p style="font-size: 1.8rem; font-weight: 700; color: var(--ai-purple); margin: 0;">{{ metrics.ai_calls
+                    }}</p>
+            </div>
+            <div class="metric-item border-0 text-center"
+                style="background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
+                <i class="fa-solid fa-check-double text-success mb-2" style="font-size: 1.8rem; opacity: 0.8;"></i>
+                <h3 style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 0.5rem; font-weight: 500;">
+                    连续运行时间</h3>
+                <p style="font-size: 1.2rem; font-weight: 700; color: var(--success); margin: 0.6rem 0 0 0;">{{
+                    metrics.uptime_formatted }}</p>
+            </div>
+        </div>
+        {% else %}
+        <div class="text-center py-4 text-muted">目前尚未收集到性能指标数据</div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="row" style="display: flex; flex-wrap: wrap; gap: 1.5rem; flex-direction: column;">
+    <!-- 异常日志 -->
+    <div class="col">
+        <div class="card mb-4" style="border-top: 4px solid var(--danger);">
+            <div class="card-header bg-transparent border-0 pb-0">
+                <h3 style="font-size: 1.1rem; color: var(--danger); margin-bottom: 0;">
+                    <i class="fa-solid fa-bug"></i> 最新错误拦截
+                </h3>
+            </div>
+            <div class="card-body" style="padding: 0;">
+                {% if error_logs %}
+                <div class="table-wrapper" style="margin: 0; border: none; border-radius: 0;">
+                    <table class="table mb-0">
+                        <thead style="background-color: #fef2f2;">
+                            <tr>
+                                <th>时间戳</th>
+                                <th>模块</th>
+                                <th>UID</th>
+                                <th>详细信息</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for log in error_logs %}
+                            <tr>
+                                <td class="text-muted"><i class="fa-regular fa-clock"></i> {{ log.timestamp }}</td>
+                                <td><span class="badge"
+                                        style="background: #e2e8f0; color: #475569; padding: 0.2rem 0.4rem; border-radius: 4px;">{{
+                                        log.module or 'System' }}</span></td>
+                                <td style="font-weight: 500;">{{ log.user_id or '-' }}</td>
+                                <td style="color: var(--danger); max-width: 400px; word-wrap: break-word;">{{
+                                    log.message }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-4 text-success" style="background-color: #f0fdf4;">
+                    <i class="fa-solid fa-shield-halved mb-2" style="font-size: 2rem;"></i>
+                    <p class="mb-0">系统运行十分平稳，暂无错误记录。</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- 普通日志 -->
+    <div class="col">
+        <div class="card mb-4" style="border-top: 4px solid var(--text-muted);">
+            <div class="card-header bg-transparent border-0 pb-0 d-flex align-items-center justify-content-between">
+                <h3 style="font-size: 1.1rem; color: var(--text-main); margin-bottom: 0;">
+                    <i class="fa-solid fa-clipboard-list"></i> 综合运行日志
+                </h3>
+            </div>
+            <div class="card-body" style="padding: 0;">
+                {% if logs %}
+                <div class="table-wrapper" style="margin: 0; border: none; border-radius: 0;">
+                    <table class="table mb-0">
+                        <thead style="background-color: #f8fafc;">
+                            <tr>
+                                <th>时间戳</th>
+                                <th>级别</th>
+                                <th>模块</th>
+                                <th>UID</th>
+                                <th>日志内容</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for log in logs %}
+                            <tr>
+                                <td class="text-muted" style="white-space: nowrap;"><i class="fa-regular fa-clock"></i>
+                                    {{ log.timestamp }}</td>
+                                <td>
+                                    {% if log.level == 'INFO' %}
+                                    <span class="badge"
+                                        style="background:#e0f2fe; color:#0369a1; padding:0.2rem 0.4rem; border-radius:4px;">INFO</span>
+                                    {% elif log.level == 'WARNING' %}
+                                    <span class="badge"
+                                        style="background:#fef3c7; color:#b45309; padding:0.2rem 0.4rem; border-radius:4px;">WARN</span>
+                                    {% elif log.level == 'ERROR' %}
+                                    <span class="badge"
+                                        style="background:#fee2e2; color:#b91c1c; padding:0.2rem 0.4rem; border-radius:4px;">ERROR</span>
+                                    {% else %}
+                                    <span class="badge"
+                                        style="background:#f1f5f9; color:#475569; padding:0.2rem 0.4rem; border-radius:4px;">{{
+                                        log.level }}</span>
+                                    {% endif %}
+                                </td>
+                                <td><span class="badge"
+                                        style="background: #e2e8f0; color: #475569; padding: 0.2rem 0.4rem; border-radius: 4px;">{{
+                                        log.module or 'System' }}</span></td>
+                                <td style="font-weight: 500;">{{ log.user_id or '-' }}</td>
+                                <td style="max-width: 400px; word-wrap: break-word;">{{ log.message }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-5 text-muted">
+                    <i class="fa-regular fa-folder-open mb-3" style="font-size: 2rem; opacity: 0.5;"></i>
+                    <p class="mb-0">暂无任何系统日志记录。</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="text-center mt-4 mb-5">
+    <a href="{{ url_for('admin.home') }}" class="btn btn-outline">
+        <i class="fa-solid fa-arrow-left"></i> 返回主页
+    </a>
+</div>
+{% endblock %}

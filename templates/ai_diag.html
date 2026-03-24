@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex align-items-center gap-3 mb-4">
+    <div
+        style="background: var(--ai-purple); color: white; width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; box-shadow: 0 4px 10px rgba(139, 92, 246, 0.3);">
+        <i class="fa-solid fa-robot"></i>
+    </div>
+    <div>
+        <h1 class="mb-1" style="border: none; padding: 0; text-align: left;">AI 健康自查助手</h1>
+        <p class="text-muted mb-0">基于人工智能大语言模型，为您提供初步的症状分析与就医建议。</p>
+    </div>
+</div>
+
+<div class="card" style="border-top: 4px solid var(--primary-blue);">
+    <div class="card-header bg-transparent" style="display:flex; justify-content:space-between; align-items:center;">
+        <span><i class="fa-solid fa-pen-to-square text-primary"></i> 描述症状</span>
+        <span
+            style="font-size:0.85rem; color:var(--danger); font-weight:normal; background:#fee2e2; padding:2px 8px; border-radius:4px;"><i
+                class="fa-solid fa-triangle-exclamation"></i> 仅供参考，不可替代医生</span>
+    </div>
+    <div class="card-body">
+        <form method="post" action="{{ url_for('ai.diag') }}">
+            <div class="form-group mb-4">
+                <textarea id="symptoms" name="symptoms" rows="5" class="form-control"
+                    style="font-size:1.05rem; padding:1rem; border-color:var(--ai-purple); box-shadow:0 2px 8px rgba(139, 92, 246, 0.05);"
+                    required placeholder="请详细描述您的症状，例如：我最近感觉头痛、发热，体温38度左右，伴有咳嗽和喉咙痛，持续了2天..."></textarea>
+            </div>
+            <div style="display: flex; justify-content: center; margin-top: 1rem;">
+                <button type="submit" name="action" value="comprehensive_analysis" class="btn btn-ai"
+                    style="width: 100%; max-width: 400px; padding: 12px; font-size: 1.1rem; box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> 一键获取智能分析及建议
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% if ai_report %}
+<div class="card mt-4 border-0" style="box-shadow: 0 4px 20px rgba(0,0,0,0.05); border-radius: 12px; overflow: hidden;">
+    <div class="card-header bg-transparent border-bottom-0 pb-0" style="padding: 1.5rem 1.5rem 0.5rem 1.5rem;">
+        <h3 class="mb-0"
+            style="color: var(--ai-purple); font-weight: 600; display: flex; align-items: center; gap: 10px;">
+            <i class="fa-solid fa-clipboard-check"></i> AI综合分析报告
+        </h3>
+    </div>
+    <div class="card-body" style="padding: 1.5rem;">
+        <div class="ai-question mb-4"
+            style="background:#f8fafc; padding:1.25rem; border-radius:8px; border-left: 4px solid var(--primary-blue);">
+            <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:6px; font-weight: 500;">您的描述：</div>
+            <div style="color: #334155; font-size: 0.95rem; line-height: 1.5;">{{ symptoms }}</div>
+        </div>
+
+        <!-- Markdown 内容将被渲染至此 -->
+        <div id="markdown-container" class="markdown-body" style="color: #334155; line-height: 1.8;">
+            <!-- 加载动画 -->
+            <div class="text-center text-muted py-4">
+                <i class="fa-solid fa-spinner fa-spin fa-2x mb-2"></i>
+                <p>正在生成报告排版...</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 引入 marked.js 以解析 Markdown -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<style>
+    /* 针对 Markdown 输出的高级定制样式美化 */
+    #markdown-container {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 1.05rem;
+        line-height: 1.7;
+        color: #334155;
+    }
+
+    #markdown-container p {
+        margin-bottom: 1rem;
+    }
+
+    #markdown-container p:first-of-type {
+        background-color: #fef2f2;
+        color: #b91c1c;
+        padding: 0.8rem 1.2rem;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        font-weight: 500;
+        margin-bottom: 2rem;
+        border-left: 4px solid #ef4444;
+    }
+
+    /* 优化二级标题，使之呈现为章节分割块 */
+    #markdown-container h2 {
+        font-size: 1.2rem;
+        color: #1e40af;
+        background: #eff6ff;
+        padding: 0.8rem 1.2rem;
+        border-radius: 8px;
+        margin-top: 2rem;
+        margin-bottom: 1.2rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        box-shadow: 0 1px 3px rgba(37, 99, 235, 0.05);
+        border-left: 4px solid #3b82f6;
+    }
+
+    #markdown-container ul {
+        padding-left: 0;
+        margin-bottom: 1.5rem;
+        list-style: none;
+    }
+
+    /* 对列表项设计卡片感 */
+    #markdown-container li {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        padding: 1rem 1.2rem;
+        margin-bottom: 0.8rem;
+        border-radius: 8px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    #markdown-container li:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        border-color: #cbd5e1;
+    }
+
+    #markdown-container li::before {
+        content: "•";
+        color: #3b82f6;
+        font-weight: bold;
+        display: inline-block;
+        width: 1em;
+        margin-left: -1em;
+    }
+
+    /* 重要文字着色 */
+    #markdown-container strong {
+        color: #0f172a;
+        font-weight: 600;
+        background: linear-gradient(120deg, #e0f2fe 0%, #e0f2fe 100%);
+        background-repeat: no-repeat;
+        background-size: 100% 40%;
+        background-position: 0 88%;
+        padding: 0 2px;
+    }
+</style>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // 使用 tojson 过滤器将 Python 字符串安全地导入为 JS 字符串对象
+        const rawMarkdown = {{ ai_report | tojson | safe
+    }};
+    const container = document.getElementById("markdown-container");
+
+    if (rawMarkdown && container) {
+        // 解析并替换加载动画
+        container.innerHTML = marked.parse(rawMarkdown);
+    } else {
+        container.innerHTML = "<p class='text-danger'>生成报告失败或报告为空内容。</p>";
+    }
+    });
+</script>
+{% endif %}
+
+<div class="text-center mt-4 mb-5">
+    <a href="{{ url_for('student.appointment') }}" class="btn btn-primary"
+        style="padding: 12px 30px; font-size:1.1rem; box-shadow:0 4px 15px rgba(37,99,235,0.3);"><i
+            class="fa-regular fa-calendar-check"></i> 前往挂号预约</a>
+</div>
+{% endblock %}

@@ -1,0 +1,292 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex align-items-center gap-3 mb-4">
+    <div
+        style="background: var(--ai-purple); color: white; width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; box-shadow: 0 4px 10px rgba(139, 92, 246, 0.3);">
+        <i class="fa-solid fa-chart-line"></i>
+    </div>
+    <div>
+        <h1 class="mb-1" style="border: none; padding: 0; text-align: left;">平台数据分析</h1>
+        <p class="text-muted mb-0">深度剖析多维度数据报表，助力运营决策。</p>
+    </div>
+</div>
+
+<div class="card mb-4" style="border-top: 4px solid var(--ai-purple);">
+    <div class="card-header bg-transparent border-0 pb-0">
+        <h3 style="font-size: 1.1rem; color: var(--ai-purple); margin-bottom: 0;">
+            <i class="fa-solid fa-globe"></i> 宏观概览
+        </h3>
+    </div>
+    <div class="card-body">
+        <div class="metrics-grid"
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem;">
+            <!-- 用户统计 -->
+            <div class="metric-item border-0"
+                style="background: linear-gradient(to right bottom, #f8fafc, #f1f5f9); padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3 style="margin: 0; font-size: 1.05rem; color: var(--text-main);">用户池</h3>
+                    <div
+                        style="background: #e2e8f0; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #475569;">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                </div>
+                <p style="font-size: 2rem; font-weight: 700; color: #334155; margin: 0 0 1rem 0;">{{
+                    overview.users.total }}</p>
+                <div class="d-flex justify-content-between text-muted"
+                    style="font-size: 0.9rem; border-top: 1px solid #cbd5e1; padding-top: 0.8rem;">
+                    <span>👨‍🎓 学生: <strong>{{ overview.users.students }}</strong></span>
+                    <span>👨‍⚕️ 医生: <strong>{{ overview.users.doctors }}</strong></span>
+                </div>
+            </div>
+
+            <!-- 挂号预约 -->
+            <div class="metric-item border-0"
+                style="background: linear-gradient(to right bottom, #eff6ff, #dbeafe); padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3 style="margin: 0; font-size: 1.05rem; color: var(--primary-blue);">面诊挂号</h3>
+                    <div
+                        style="background: #bfdbfe; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-blue);">
+                        <i class="fa-regular fa-calendar-check"></i>
+                    </div>
+                </div>
+                <p style="font-size: 2rem; font-weight: 700; color: var(--primary-blue); margin: 0 0 1rem 0;">{{
+                    overview.appointments.total }}</p>
+                <div class="d-flex justify-content-between text-muted"
+                    style="font-size: 0.9rem; border-top: 1px solid #bfdbfe; padding-top: 0.8rem;">
+                    <span style="color: #0369a1;">待响应: <strong>{{ overview.appointments.pending }}</strong></span>
+                </div>
+            </div>
+
+            <!-- 在线问诊 -->
+            <div class="metric-item border-0"
+                style="background: linear-gradient(to right bottom, #f0fdf4, #dcfce7); padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3 style="margin: 0; font-size: 1.05rem; color: var(--success);">在线问诊</h3>
+                    <div
+                        style="background: #bbf7d0; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--success);">
+                        <i class="fa-regular fa-comments"></i>
+                    </div>
+                </div>
+                <p style="font-size: 2rem; font-weight: 700; color: var(--success); margin: 0 0 1rem 0;">{{
+                    overview.consultations.total }}</p>
+                <div class="d-flex justify-content-between text-muted"
+                    style="font-size: 0.9rem; border-top: 1px solid #bbf7d0; padding-top: 0.8rem;">
+                    <span style="color: #15803d;">待回复: <strong>{{ overview.consultations.pending }}</strong></span>
+                </div>
+            </div>
+
+            <!-- AI 预检 -->
+            <div class="metric-item border-0"
+                style="background: linear-gradient(to right bottom, #fdf4ff, #fae8ff); padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3 style="margin: 0; font-size: 1.05rem; color: #a21caf;">AI 智能过滤</h3>
+                    <div
+                        style="background: #f5d0fe; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #a21caf;">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                </div>
+                <p style="font-size: 2rem; font-weight: 700; color: #a21caf; margin: 0 0 1rem 0;">{{
+                    overview.ai_diagnoses.total }}</p>
+                <div class="d-flex justify-content-between text-muted"
+                    style="font-size: 0.9rem; border-top: 1px solid #f5d0fe; padding-top: 0.8rem;">
+                    <span style="color: #86198f;">累计生成诊断</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row" style="display: flex; flex-wrap: wrap; gap: 1.5rem;">
+    <!-- 左边栏：两张表格 -->
+    <div class="col" style="flex: 1; min-width: 320px;">
+        <div class="card mb-4" style="border-top: 4px solid var(--primary-blue);">
+            <div class="card-header bg-transparent border-0 pb-0">
+                <h3 style="font-size: 1.1rem; color: var(--text-main); margin-bottom: 0;">
+                    <i class="fa-solid fa-chart-bar text-primary"></i> 挂号总趋势 (月度)
+                </h3>
+            </div>
+            <div class="card-body" style="padding: 0;">
+                <div class="table-wrapper" style="margin: 0; border: none; border-radius: 0;">
+                    <table class="table mb-0">
+                        <thead style="background-color: #f8fafc;">
+                            <tr>
+                                <th>自然月</th>
+                                <th class="text-right">订单量</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if department_stats.monthly_appointments %}
+                            {% for stat in department_stats.monthly_appointments %}
+                            <tr>
+                                <td><i class="fa-regular fa-calendar text-muted"></i> {{ stat.month }}</td>
+                                <td class="text-right" style="font-weight: 500;">{{ stat.count }}</td>
+                            </tr>
+                            {% endfor %}
+                            {% else %}
+                            <tr>
+                                <td colspan="2" class="text-center text-muted">暂无数据反馈</td>
+                            </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4" style="border-top: 4px solid var(--warning);">
+            <div class="card-header bg-transparent border-0 pb-0">
+                <h3 style="font-size: 1.1rem; color: var(--text-main); margin-bottom: 0;">
+                    <i class="fa-solid fa-circle-notch text-warning"></i> 订单转化率模型
+                </h3>
+            </div>
+            <div class="card-body" style="padding: 0;">
+                <div class="table-wrapper" style="margin: 0; border: none; border-radius: 0;">
+                    <table class="table mb-0">
+                        <thead style="background-color: #f8fafc;">
+                            <tr>
+                                <th>状态环节</th>
+                                <th class="text-right">件数沉淀</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if department_stats.appointment_status %}
+                            {% for stat in department_stats.appointment_status %}
+                            <tr>
+                                <td>
+                                    {% if stat.status == 'pending' %}
+                                    <span class="badge"
+                                        style="background:#fef3c7; color:#d97706; padding:0.25rem 0.5rem; border-radius:4px;">待确认</span>
+                                    {% elif stat.status == 'confirmed' %}
+                                    <span class="badge"
+                                        style="background:#d1fae5; color:#059669; padding:0.25rem 0.5rem; border-radius:4px;">已确认</span>
+                                    {% elif stat.status == 'completed' %}
+                                    <span class="badge"
+                                        style="background:#dbeafe; color:#2563eb; padding:0.25rem 0.5rem; border-radius:4px;">已圆满</span>
+                                    {% elif stat.status == 'cancelled' %}
+                                    <span class="badge"
+                                        style="background:#fee2e2; color:#dc2626; padding:0.25rem 0.5rem; border-radius:4px;">已取消</span>
+                                    {% else %}
+                                    <span class="badge"
+                                        style="background:#e2e8f0; color:#475569; padding:0.25rem 0.5rem; border-radius:4px;">{{
+                                        stat.status }}</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-right" style="font-weight: 500;">{{ stat.count }}</td>
+                            </tr>
+                            {% endfor %}
+                            {% else %}
+                            <tr>
+                                <td colspan="2" class="text-center text-muted">暂无数据反馈</td>
+                            </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 右边栏：两张表格 -->
+    <div class="col" style="flex: 1; min-width: 320px;">
+        <div class="card mb-4" style="border-top: 4px solid var(--success);">
+            <div class="card-header bg-transparent border-0 pb-0">
+                <h3 style="font-size: 1.1rem; color: var(--text-main); margin-bottom: 0;">
+                    <i class="fa-solid fa-virus-covid text-success"></i> 症状触发TOP榜 (近30天)
+                </h3>
+            </div>
+            <div class="card-body" style="padding: 0;">
+                <div class="table-wrapper" style="margin: 0; border: none; border-radius: 0;">
+                    <table class="table mb-0">
+                        <thead style="background-color: #f8fafc;">
+                            <tr>
+                                <th>高频体征描述</th>
+                                <th class="text-right">命中次数</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if common_symptoms %}
+                            {% for symptom in common_symptoms %}
+                            <tr>
+                                <td style="color: var(--primary-blue);">{{ symptom.symptom }}</td>
+                                <td class="text-right" style="font-weight: 500;">{{ symptom.count }}</td>
+                            </tr>
+                            {% endfor %}
+                            {% else %}
+                            <tr>
+                                <td colspan="2" class="text-center text-muted">近期系统未捕获任何症状数据</td>
+                            </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4" style="border-top: 4px solid var(--danger);">
+            <div class="card-header bg-transparent border-0 pb-0">
+                <h3 style="font-size: 1.1rem; color: var(--text-main); margin-bottom: 0;">
+                    <i class="fa-solid fa-triangle-exclamation text-danger"></i> 危险警报层级拦截 (近30天)
+                </h3>
+            </div>
+            <div class="card-body" style="padding: 0;">
+                <div class="table-wrapper" style="margin: 0; border: none; border-radius: 0;">
+                    <table class="table mb-0">
+                        <thead style="background-color: #f8fafc;">
+                            <tr>
+                                <th>智能风险判研</th>
+                                <th class="text-right">拦截数</th>
+                                <th class="text-right">红线占比</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if risk_distribution.distribution %}
+                            {% for stat in risk_distribution.distribution %}
+                            <tr>
+                                <td>
+                                    {% if stat.level == 'high' %}
+                                    <span class="badge"
+                                        style="background:#fee2e2; color:#b91c1c; padding:0.25rem 0.5rem; border-radius:4px;"><i
+                                            class="fa-solid fa-arrow-up"></i> 重度高危</span>
+                                    {% elif stat.level == 'medium' %}
+                                    <span class="badge"
+                                        style="background:#fef3c7; color:#b45309; padding:0.25rem 0.5rem; border-radius:4px;"><i
+                                            class="fa-solid fa-minus"></i> 中度警告</span>
+                                    {% elif stat.level == 'low' %}
+                                    <span class="badge"
+                                        style="background:#dcfce7; color:#15803d; padding:0.25rem 0.5rem; border-radius:4px;"><i
+                                            class="fa-solid fa-arrow-down"></i> 低微安全</span>
+                                    {% else %}
+                                    <span class="badge"
+                                        style="background:#e2e8f0; color:#475569; padding:0.25rem 0.5rem; border-radius:4px;">{{
+                                        stat.level }}</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-right" style="font-weight: 500;">{{ stat.count }}</td>
+                                <td class="text-right text-muted">{{ stat.percentage }}%</td>
+                            </tr>
+                            {% endfor %}
+                            <tr style="background-color: #f8fafc;">
+                                <td colspan="3" class="text-right text-muted" style="font-size: 0.9rem;">
+                                    合计预检样本池: <strong style="color: var(--text-main);">{{ risk_distribution.total
+                                        }}</strong>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="3" class="text-center text-muted">近期系统未捕获风险评级数据</td>
+                            </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="text-center mt-4 mb-5">
+    <a href="{{ url_for('admin.home') }}" class="btn btn-outline">
+        <i class="fa-solid fa-arrow-left"></i> 返回主面板
+    </a>
+</div>
+{% endblock %}

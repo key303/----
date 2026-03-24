@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="display: flex; justify-content: center; align-items: center; min-height: 70vh;">
+    <div class="card"
+        style="width: 100%; max-width: 480px; box-shadow: var(--shadow-xl); border: none; border-radius: var(--radius-xl); overflow: hidden;">
+        <div
+            style="background: linear-gradient(135deg, var(--ai-cyan), var(--primary-blue)); padding: 2rem; text-align: center; color: white;">
+            <i class="fa-solid fa-user-plus" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.9;"></i>
+            <h2 style="margin: 0; font-size: 1.5rem; font-weight: 600;">注册新用户</h2>
+            <p style="margin-top: 0.5rem; opacity: 0.8; font-size: 0.95rem;">加入校园医疗系统的大健康平台</p>
+        </div>
+        <div class="card-body" style="padding: 2.5rem 2rem;">
+            <form method="post">
+                <div class="form-group mb-4">
+                    <label for="username" class="form-label text-muted">设置用户名</label>
+                    <div style="position: relative;">
+                        <i class="fa-regular fa-user"
+                            style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted);"></i>
+                        <input type="text" id="username" name="username" class="form-control"
+                            style="padding-left: 2.5rem; background-color: #f8fafc; border-radius: var(--radius-lg);"
+                            required placeholder="长度不小于3位">
+                    </div>
+                </div>
+
+                <div class="form-group mb-4">
+                    <label for="password" class="form-label text-muted">设置密码</label>
+                    <div style="position: relative;">
+                        <i class="fa-solid fa-lock"
+                            style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted);"></i>
+                        <input type="password" id="password" name="password" class="form-control"
+                            style="padding-left: 2.5rem; background-color: #f8fafc; border-radius: var(--radius-lg);"
+                            required placeholder="请输入您的密码">
+                    </div>
+                </div>
+
+                <div class="form-group mb-4">
+                    <label for="role" class="form-label text-muted">选择您的身份角色</label>
+                    <div style="position: relative;">
+                        <i class="fa-solid fa-id-card-clip"
+                            style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted);"></i>
+                        <select id="role" name="role" class="form-control"
+                            style="padding-left: 2.5rem; background-color: #f8fafc; border-radius: var(--radius-lg);">
+                            <option value="student">👨‍🎓 学生 (Student)</option>
+                            <option value="doctor">👨‍⚕️ 医生 (Doctor)</option>
+                            <option value="admin">👨‍💻 管理员 (Admin)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary"
+                    style="width: 100%; padding: 0.85rem; font-size: 1.1rem; border-radius: var(--radius-lg); margin-top: 1rem; background: var(--ai-cyan); border-color: var(--ai-cyan);">
+                    <i class="fa-solid fa-check"></i> 完成注册
+                </button>
+            </form>
+
+            <div class="mt-4 text-center pb-2">
+                <p class="text-muted" style="font-size: 0.95rem;">已有账号？ <a href="{{ url_for('auth.login') }}"
+                        style="color: var(--primary-blue); font-weight: 500; text-decoration: none;">立即登录</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

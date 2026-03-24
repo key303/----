@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex align-items-center gap-3 mb-4">
+    <div
+        style="background: var(--success); color: white; width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);">
+        <i class="fa-solid fa-clipboard-check"></i>
+    </div>
+    <div>
+        <h1 class="mb-1" style="border: none; padding: 0; text-align: left;">处理预约 <span>#{{ appt.id }}</span></h1>
+        <p class="text-muted mb-0">查看患者预约信息并记录就诊结果。</p>
+    </div>
+</div>
+
+<div class="row" style="display: flex; flex-wrap: wrap; gap: 1.5rem;">
+    <!-- 左侧：预约详情 -->
+    <div class="col" style="flex: 1; min-width: 300px;">
+        <div class="card mb-4">
+            <div class="card-header bg-transparent border-0 pb-0">
+                <h3 style="font-size: 1.1rem; color: var(--text-main); margin-bottom: 0;">
+                    <i class="fa-regular fa-id-card text-primary"></i> 预约详情
+                </h3>
+            </div>
+            <div class="card-body">
+                <div class="table-wrapper" style="margin: 0; border: none; box-shadow: none;">
+                    <table class="table mb-0" style="border-top: 1px solid var(--border-color);">
+                        <tbody>
+                            <tr>
+                                <td style="width: 30%; color: var(--text-muted);">学生ID</td>
+                                <td style="font-weight: 500;">{{ appt.student_id }}</td>
+                            </tr>
+                            <tr>
+                                <td style="color: var(--text-muted);">预约时间</td>
+                                <td>{{ appt.date.strftime('%Y-%m-%d %H:%M') }}</td>
+                            </tr>
+                            <tr>
+                                <td style="color: var(--text-muted);">状态</td>
+                                <td>
+                                    {% if appt.status == 'pending' %}
+                                    <span class="badge"
+                                        style="background:#fef3c7; color:#d97706; padding:0.25rem 0.5rem; border-radius:4px;"><i
+                                            class="fa-solid fa-circle-exclamation"></i> 待确认</span>
+                                    {% elif appt.status == 'confirmed' %}
+                                    <span class="badge"
+                                        style="background:#d1fae5; color:#059669; padding:0.25rem 0.5rem; border-radius:4px;"><i
+                                            class="fa-solid fa-check"></i> 已确认</span>
+                                    {% elif appt.status == 'completed' %}
+                                    <span class="badge"
+                                        style="background:#dbeafe; color:#2563eb; padding:0.25rem 0.5rem; border-radius:4px;">已完成</span>
+                                    {% elif appt.status == 'cancelled' %}
+                                    <span class="badge"
+                                        style="background:#fee2e2; color:#dc2626; padding:0.25rem 0.5rem; border-radius:4px;">已取消</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="color: var(--text-muted);">症状描述</td>
+                                <td>{{ appt.symptoms or '无' }}</td>
+                            </tr>
+                            {% if appt.diagnosis %}
+                            <tr>
+                                <td style="color: var(--text-muted);">诊断结果</td>
+                                <td style="color: var(--primary-blue); font-weight: 500;">{{ appt.diagnosis }}</td>
+                            </tr>
+                            {% endif %}
+                            {% if appt.prescription %}
+                            <tr>
+                                <td style="color: var(--text-muted);">处方</td>
+                                <td>{{ appt.prescription }}</td>
+                            </tr>
+                            {% endif %}
+                            {% if appt.notes %}
+                            <tr>
+                                <td style="color: var(--text-muted);">备注</td>
+                                <td style="font-size: 0.95rem; color: var(--text-muted);">{{ appt.notes }}</td>
+                            </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 右侧：操作区 -->
+    <div class="col" style="flex: 1; min-width: 320px;">
+        {% if appt.status == 'pending' %}
+        <div class="card" style="border-top: 4px solid var(--warning);">
+            <div class="card-header bg-transparent border-0 pb-0">
+                <h3 style="font-size: 1.1rem; color: var(--warning); margin-bottom: 0;">
+                    <i class="fa-solid fa-bell"></i> 确认预约
+                </h3>
+            </div>
+            <div class="card-body">
+                <p class="text-muted mb-4">请确认是否接受此预约请求。</p>
+                <form method="post" class="d-flex gap-2">
+                    <button type="submit" name="action" value="confirm" class="btn btn-primary flex-fill">
+                        <i class="fa-solid fa-check"></i> 确认接受
+                    </button>
+                    <button type="submit" name="action" value="cancel" class="btn btn-outline flex-fill"
+                        style="color: var(--danger); border-color: var(--danger);">
+                        <i class="fa-solid fa-xmark"></i> 拒绝预约
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        {% elif appt.status == 'confirmed' %}
+        <div class="card" style="border-top: 4px solid var(--primary-blue);">
+            <div class="card-header bg-transparent border-0 pb-0">
+                <h3 style="font-size: 1.1rem; color: var(--primary-blue); margin-bottom: 0;">
+                    <i class="fa-solid fa-stethoscope"></i> 完成就诊记录
+                </h3>
+            </div>
+            <div class="card-body">
+                <p class="text-muted mb-4">就诊结束后，请填写诊断结果和处方信息。</p>
+                <form method="post">
+                    <div class="form-group mb-3">
+                        <label for="diagnosis" class="form-label">诊断结果 <span class="text-danger">*</span></label>
+                        <textarea id="diagnosis" name="diagnosis" class="form-control" rows="3" required
+                            placeholder="请输入诊断结果..."></textarea>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="prescription" class="form-label">处方 <span class="text-danger">*</span></label>
+                        <textarea id="prescription" name="prescription" class="form-control" rows="3" required
+                            placeholder="请输入处方信息..."></textarea>
+                    </div>
+                    <div class="form-group mb-4">
+                        <label for="notes" class="form-label text-muted">医嘱与备注</label>
+                        <textarea id="notes" name="notes" class="form-control" rows="2"
+                            placeholder="其他注意事项、复诊时间等..."></textarea>
+                    </div>
+                    <button type="submit" name="action" value="complete" class="btn btn-primary" style="width: 100%;">
+                        <i class="fa-solid fa-floppy-disk"></i> 保存并完成就诊
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        {% elif appt.status == 'completed' %}
+        <div class="card" style="border: 1px dashed var(--success); background-color: #f0fdf4;">
+            <div class="card-body text-center text-success py-4">
+                <i class="fa-solid fa-circle-check mb-2" style="font-size: 2rem;"></i>
+                <h4 style="margin: 0;">就诊已圆满完成</h4>
+                <p class="mt-2 mb-0" style="opacity: 0.8; font-size: 0.95rem;">相关的诊断详情和处方已经记录归档。</p>
+            </div>
+        </div>
+
+        {% elif appt.status == 'cancelled' %}
+        <div class="card" style="border: 1px dashed var(--danger); background-color: #fef2f2;">
+            <div class="card-body text-center text-danger py-4">
+                <i class="fa-solid fa-ban mb-2" style="font-size: 2rem;"></i>
+                <h4 style="margin: 0;">预约已取消</h4>
+                <p class="mt-2 mb-0" style="opacity: 0.8; font-size: 0.95rem;">此预约已经被取消，不再需要处理。</p>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="text-center mt-4 mb-5">
+    <a href="{{ url_for('doctor.home') }}" class="btn btn-outline">
+        <i class="fa-solid fa-arrow-left"></i> 返回主页
+    </a>
+</div>
+{% endblock %}

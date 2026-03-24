@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex align-items-center gap-3 mb-4">
+    <div
+        style="background: var(--ai-cyan); color: white; width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; box-shadow: 0 4px 10px rgba(14, 165, 233, 0.3);">
+        <i class="fa-regular fa-comments"></i>
+    </div>
+    <div>
+        <h1 class="mb-1" style="border: none; padding: 0; text-align: left;">咨询历史</h1>
+        <p class="text-muted mb-0">查看您过往提交的所有在线咨询及医生的回复记录。</p>
+    </div>
+</div>
+
+{% if consultations %}
+<div class="card mb-4" style="border-top: 4px solid var(--ai-cyan);">
+    <div class="card-header bg-transparent border-0 d-flex align-items-center justify-content-between">
+        <div style="font-weight: 500;"><i class="fa-solid fa-list-ul text-primary"></i> 咨询记录</div>
+        <span class="badge" style="background: #e0f2fe; color: #0284c7; padding: 0.25rem 0.5rem; border-radius: 12px;">共
+            {{ consultations|length }} 条</span>
+    </div>
+    <div class="card-body" style="padding: 0;">
+        <div class="table-wrapper" style="margin: 0; border: none; border-radius: 0;">
+            <table class="table">
+                <thead style="background-color: #f8fafc;">
+                    <tr>
+                        <th>咨询 ID</th>
+                        <th>提交时间</th>
+                        <th>问题摘要</th>
+                        <th>状态</th>
+                        <th class="text-center">操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for consultation in consultations %}
+                    <tr>
+                        <td class="text-muted">#{{ consultation.id }}</td>
+                        <td>{{ consultation.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td style="max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"
+                            title="{{ consultation.question }}">{{ consultation.question[:50] }}{% if
+                            consultation.question|length > 50 %}...{% endif %}</td>
+                        <td>
+                            {% if consultation.answer %}
+                            <span class="badge"
+                                style="background:#d1fae5; color:#059669; padding:0.25rem 0.5rem; border-radius:4px;"><i
+                                    class="fa-solid fa-check"></i> 已回复</span>
+                            {% else %}
+                            <span class="badge"
+                                style="background:#fef3c7; color:#d97706; padding:0.25rem 0.5rem; border-radius:4px;"><i
+                                    class="fa-solid fa-clock"></i> 待回复</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-center">
+                            <button onclick="toggleDetail({{ consultation.id }})" class="btn btn-sm btn-outline">
+                                <i class="fa-solid fa-eye"></i> 详情
+                            </button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- 咨询详情模态框 (简单内联样式增强) -->
+{% for consultation in consultations %}
+<div id="detail-{{ consultation.id }}" class="modal"
+    style="display: none; position: fixed; z-index: 1050; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.5); backdrop-filter: blur(4px);">
+    <div class="modal-content card"
+        style="background-color: #fff; margin: 10% auto; width: 90%; max-width: 600px; border-radius: var(--radius-xl); border: none; box-shadow: var(--shadow-2xl); position: relative; overflow: hidden;">
+        <div class="card-header d-flex justify-content-between align-items-center"
+            style="background: #f8fafc; border-bottom: 1px solid var(--border-color); padding: 1.5rem;">
+            <h3 style="margin: 0; font-size: 1.2rem; color: var(--text-main);"><i
+                    class="fa-regular fa-comment-dots text-primary"></i> 咨询详情 #{{ consultation.id }}</h3>
+            <span class="close" onclick="toggleDetail({{ consultation.id }})"
+                style="color: var(--text-muted); font-size: 1.5rem; font-weight: bold; cursor: pointer; transition: color 0.2s;">&times;</span>
+        </div>
+        <div class="card-body" style="padding: 1.5rem;">
+            <div class="mb-4">
+                <div class="text-muted mb-2" style="font-size: 0.9rem;">
+                    <i class="fa-solid fa-user-graduate"></i> 我的提问 <span style="float: right;"><i
+                            class="fa-regular fa-clock"></i> {{ consultation.created_at.strftime('%Y-%m-%d %H:%M')
+                        }}</span>
+                </div>
+                <div
+                    style="background: #f8fafc; padding: 1rem; border-radius: var(--radius-md); border-left: 4px solid var(--border-color); color: var(--text-main);">
+                    {{ consultation.question }}
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <div class="text-muted mb-2" style="font-size: 0.9rem;">
+                    <i class="fa-solid fa-user-doctor text-success"></i> 医生回复
+                    {% if consultation.answer %}
+                    <span style="float: right;"><i class="fa-regular fa-clock"></i> {{
+                        consultation.updated_at.strftime('%Y-%m-%d %H:%M') }}</span>
+                    {% endif %}
+                </div>
+                {% if consultation.answer %}
+                <div
+                    style="background: #f0fdf4; padding: 1rem; border-radius: var(--radius-md); border-left: 4px solid var(--success); color: var(--text-main);">
+                    {{ consultation.answer }}
+                </div>
+                {% else %}
+                <div class="text-center"
+                    style="background: #fffbeb; padding: 1.5rem; border-radius: var(--radius-md); border: 1px dashed #fcd34d; color: #b45309;">
+                    <i class="fa-solid fa-hourglass-half mb-2" style="font-size: 1.5rem;"></i>
+                    <p class="mb-0">医生正在快马加鞭为您解答，请耐心等待...</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        <div
+            style="background: #f8fafc; padding: 1rem 1.5rem; border-top: 1px solid var(--border-color); text-align: right;">
+            <button class="btn btn-outline" onclick="toggleDetail({{ consultation.id }})">关闭</button>
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+<script>
+    function toggleDetail(id) {
+        var modal = document.getElementById('detail-' + id);
+        if (modal.style.display === 'none') {
+            modal.style.display = 'block';
+        } else {
+            modal.style.display = 'none';
+        }
+    }
+</script>
+{% else %}
+<div class="card mb-4" style="border: 1px dashed var(--border-color); background-color: #f8fafc;">
+    <div class="card-body text-center py-5">
+        <i class="fa-regular fa-folder-open text-muted mb-3" style="font-size: 3rem; opacity: 0.5;"></i>
+        <h4 style="color: var(--text-main);">暂无咨询记录</h4>
+        <p class="text-muted mb-3">您还没有提交过任何在线咨询。</p>
+        <a href="{{ url_for('student.consultation') }}" class="btn btn-primary">
+            <i class="fa-solid fa-plus"></i> 立即发起咨询
+        </a>
+    </div>
+</div>
+{% endif %}
+
+<div class="text-center mt-4 mb-5">
+    <a href="{{ url_for('student.home') }}" class="btn btn-outline">
+        <i class="fa-solid fa-arrow-left"></i> 返回主页
+    </a>
+</div>
+{% endblock %}

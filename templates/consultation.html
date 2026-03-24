@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex align-items-center gap-3 mb-4">
+    <div
+        style="background: var(--ai-cyan); color: white; width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; box-shadow: 0 4px 10px rgba(14, 165, 233, 0.3);">
+        <i class="fa-regular fa-comments"></i>
+    </div>
+    <div>
+        <h1 class="mb-1" style="border: none; padding: 0; text-align: left;">图文咨询</h1>
+        <p class="text-muted mb-0">向驻校医师发起在线咨询，获取专业解答。</p>
+    </div>
+</div>
+
+<div class="row" style="display: flex; flex-wrap: wrap; gap: 1.5rem;">
+    <!-- 左侧咨询表单 -->
+    <div class="col" style="flex: 1; min-width: 300px;">
+        <div class="card">
+            <div class="card-header bg-transparent">
+                <i class="fa-solid fa-paper-plane text-primary"></i> 提交咨询问题
+            </div>
+            <div class="card-body">
+                <form method="post" action="{{ url_for('student.consultation') }}">
+                    <div class="form-group mb-4">
+                        <textarea id="question" name="question" class="form-control" rows="6" required
+                            placeholder="请详细描述您的症状、持续时间、是否用过药等信息，例如：医生您好，我最近三天一直失眠，白天精神不好，有什么改善的建议吗？"
+                            style="padding: 1rem; border-color: var(--border-color);"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="padding: 0.75rem 2rem;">
+                        <i class="fa-solid fa-comment-medical"></i> 发送咨询
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 右侧须知 -->
+    <div class="col" style="flex: 0 0 320px;">
+        <div class="card" style="background: #f8fafc; border: 1px dashed var(--border-color);">
+            <div class="card-header bg-transparent border-0" style="padding-bottom: 0;">
+                <h3 style="font-size: 1.1rem; color: var(--text-main); margin-bottom: 0;">
+                    <i class="fa-solid fa-circle-info text-primary"></i> 咨询须知
+                </h3>
+            </div>
+            <div class="card-body" style="color: var(--text-muted); font-size: 0.95rem;">
+                <ul style="padding-left: 1.25rem;">
+                    <li
+                        style="margin-bottom: 0.75rem; padding:0; background:none; box-shadow:none; border:none; border-radius:0;">
+                        请尽可能详细描述您的问题，以便医生做出准确判断。</li>
+                    <li
+                        style="margin-bottom: 0.75rem; padding:0; background:none; box-shadow:none; border:none; border-radius:0;">
+                        医生接诊及回复可能需要一定时间，请耐心等待。</li>
+                    <li
+                        style="margin-bottom: 0.75rem; color: var(--danger); font-weight: 500; padding:0; background:none; box-shadow:none; border:none; border-radius:0;">
+                        紧急情况请直接前往校医院急诊或拨打120急救电话。</li>
+                    <li
+                        style="margin-bottom: 0; padding:0; background:none; box-shadow:none; border:none; border-radius:0;">
+                        图文咨询不能完全替代面对面诊疗，如症状严重或加剧，请务必及时线下就医。</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="text-center mt-4 mb-5">
+    <a href="{{ url_for('student.home') }}" class="btn btn-outline">
+        <i class="fa-solid fa-arrow-left"></i> 返回主页
+    </a>
+</div>
+{% endblock %}

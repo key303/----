@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card mb-4">
+    <div class="card-body d-flex align-items-center justify-content-between">
+        <div>
+            <h1 class="mb-2" style="border:none; text-align:left; padding:0;">工作台 - <strong>{{ current_user.username
+                    }}</strong> 医师</h1>
+            <p class="text-muted mb-0">欢迎回到校园医疗系统，祝您今天工作顺利。</p>
+        </div>
+        <div class="d-none d-md-block">
+            <i class="fa-solid fa-user-doctor" style="font-size: 3rem; color: var(--primary-blue); opacity: 0.2;"></i>
+        </div>
+    </div>
+</div>
+
+<h2 class="mb-3" style="font-size: 1.25rem;">快捷操作</h2>
+<div class="features-grid" style="grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); margin-bottom: 2rem;">
+    <a href="{{ url_for('doctor.consultations') }}" class="feature-card ai-theme">
+        <div class="feature-icon-wrapper">
+            <i class="fa-solid fa-comment-medical"></i>
+        </div>
+        <div class="feature-title">待回复咨询</div>
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-header d-flex align-items-center gap-2">
+        <i class="fa-regular fa-calendar-check text-primary"></i> 今日/近期预约
+    </div>
+    <div class="card-body" style="padding: 0;">
+        {% if appts %}
+        <div class="table-wrapper" style="margin: 0; border: none; border-radius: 0;">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>预约号</th>
+                        <th>学生ID</th>
+                        <th>预约时间</th>
+                        <th>状态</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for appt in appts %}
+                    <tr>
+                        <td>#{{ appt.id }}</td>
+                        <td>
+                            <i class="fa-regular fa-user text-muted mr-1"></i>
+                            {{ appt.student_id }}
+                        </td>
+                        <td>
+                            <i class="fa-regular fa-clock text-muted mr-1"></i>
+                            {{ appt.date.strftime('%Y-%m-%d %H:%M') }}
+                        </td>
+                        <td>
+                            {% if appt.status == 'pending' %}
+                            <span class="badge"
+                                style="background:#fef3c7; color:#d97706; padding:0.25rem 0.5rem; border-radius:4px; font-size:0.85rem;"><i
+                                    class="fa-solid fa-circle-exclamation"></i> 待确认</span>
+                            {% elif appt.status == 'confirmed' %}
+                            <span class="badge"
+                                style="background:#d1fae5; color:#059669; padding:0.25rem 0.5rem; border-radius:4px; font-size:0.85rem;"><i
+                                    class="fa-solid fa-check"></i> 已确认</span>
+                            {% elif appt.status == 'completed' %}
+                            <span class="badge"
+                                style="background:#dbeafe; color:#2563eb; padding:0.25rem 0.5rem; border-radius:4px; font-size:0.85rem;">已完成</span>
+                            {% elif appt.status == 'cancelled' %}
+                            <span class="badge"
+                                style="background:#fee2e2; color:#dc2626; padding:0.25rem 0.5rem; border-radius:4px; font-size:0.85rem;">已取消</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{{ url_for('doctor.handle_appointment', appt_id=appt.id) }}"
+                                class="btn btn-outline btn-sm">处理</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center text-muted" style="padding: 3rem;">
+            <i class="fa-regular fa-calendar-xmark mb-3" style="font-size: 2rem; color: var(--border-color);"></i>
+            <p>暂无需要处理的预约记录</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex align-items-center gap-3 mb-4">
+    <div
+        style="background: var(--text-muted); color: white; width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; box-shadow: 0 4px 10px rgba(100, 116, 139, 0.3);">
+        <i class="fa-solid fa-clock-rotate-left"></i>
+    </div>
+    <div>
+        <h1 class="mb-1" style="border: none; padding: 0; text-align: left;">历史记录</h1>
+        <p class="text-muted mb-0">查看您的过往预约、就诊及AI自查记录。</p>
+    </div>
+</div>
+
+<div class="card mb-4" style="border-top: 4px solid var(--primary-blue);">
+    <div class="card-header d-flex align-items-center gap-2">
+        <i class="fa-regular fa-calendar-check text-primary"></i> 挂号预约历史
+    </div>
+    <div class="card-body" style="padding: 0;">
+        {% if appts %}
+        <div class="table-wrapper" style="margin: 0; border: none; border-radius: 0;">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>预约号</th>
+                        <th>医生</th>
+                        <th>时间</th>
+                        <th>状态</th>
+                        <th>症状摘要</th>
+                        <th>诊断与处方</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for appt in appts %}
+                    <tr>
+                        <td class="text-muted">#{{ appt.id }}</td>
+                        <td style="font-weight: 500;"><i class="fa-solid fa-user-doctor text-muted"></i> {{
+                            appt.doctor_id }}</td>
+                        <td>{{ appt.date.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>
+                            {% if appt.status == 'pending' %}
+                            <span class="badge"
+                                style="background:#fef3c7; color:#d97706; padding:0.25rem 0.5rem; border-radius:4px; font-size:0.85rem;"><i
+                                    class="fa-solid fa-circle-exclamation"></i> 待确认</span>
+                            {% elif appt.status == 'confirmed' %}
+                            <span class="badge"
+                                style="background:#d1fae5; color:#059669; padding:0.25rem 0.5rem; border-radius:4px; font-size:0.85rem;"><i
+                                    class="fa-solid fa-check"></i> 已确认</span>
+                            {% elif appt.status == 'completed' %}
+                            <span class="badge"
+                                style="background:#dbeafe; color:#2563eb; padding:0.25rem 0.5rem; border-radius:4px; font-size:0.85rem;">已完成</span>
+                            {% elif appt.status == 'cancelled' %}
+                            <span class="badge"
+                                style="background:#fee2e2; color:#dc2626; padding:0.25rem 0.5rem; border-radius:4px; font-size:0.85rem;">已取消</span>
+                            {% endif %}
+                        </td>
+                        <td style="max-width: 150px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"
+                            title="{{ appt.symptoms }}">{{ appt.symptoms or '-' }}</td>
+                        <td style="max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                            {% if appt.diagnosis %}
+                            <span class="text-primary">{{ appt.diagnosis }}</span>
+                            {% if appt.prescription %} / {{ appt.prescription }}{% endif %}
+                            {% else %}
+                            -
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center text-muted" style="padding: 3rem;">
+            <i class="fa-regular fa-folder-open mb-3" style="font-size: 2rem; color: var(--border-color);"></i>
+            <p>暂无挂号预约记录</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="card mb-4" style="border-top: 4px solid var(--success);">
+    <div class="card-header d-flex align-items-center gap-2">
+        <i class="fa-solid fa-stethoscope" style="color: var(--success);"></i> 线下就诊单
+    </div>
+    <div class="card-body" style="padding: 0;">
+        {% if records %}
+        <div class="table-wrapper" style="margin: 0; border: none; border-radius: 0;">
+            <table class="table">
+                <thead style="background-color: #f0fdf4;">
+                    <tr>
+                        <th>记录号</th>
+                        <th>记录时间</th>
+                        <th>类型</th>
+                        <th>主诉/描述</th>
+                        <th>诊断结果</th>
+                        <th>治疗方案</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for rec in records %}
+                    <tr>
+                        <td class="text-muted">#{{ rec.id }}</td>
+                        <td>{{ rec.date.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>
+                            {% if rec.record_type == 'consultation' %}
+                            <span class="badge"
+                                style="background:#f1f5f9; color:#475569; padding:0.25rem 0.5rem; border-radius:4px;">就诊</span>
+                            {% elif rec.record_type == 'checkup' %}
+                            <span class="badge"
+                                style="background:#f0fdf4; color:#166534; padding:0.25rem 0.5rem; border-radius:4px;">检查</span>
+                            {% elif rec.record_type == 'emergency' %}
+                            <span class="badge"
+                                style="background:#fee2e2; color:#991b1b; padding:0.25rem 0.5rem; border-radius:4px;">急诊</span>
+                            {% else %}
+                            <span class="badge"
+                                style="background:#f3f4f6; color:#374151; padding:0.25rem 0.5rem; border-radius:4px;">其他</span>
+                            {% endif %}
+                        </td>
+                        <td style="max-width: 150px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"
+                            title="{{ rec.description }}">{{ rec.description or '-' }}</td>
+                        <td style="font-weight: 500; color: var(--primary-blue);">{{ rec.diagnosis or '-' }}</td>
+                        <td style="max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"
+                            title="{{ rec.treatment }}">{{ rec.treatment or '-' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center text-muted" style="padding: 3rem;">
+            <i class="fa-solid fa-file-waveform mb-3" style="font-size: 2rem; color: var(--border-color);"></i>
+            <p>暂无就诊记录</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="card mb-4" style="border-top: 4px solid var(--ai-purple);">
+    <div class="card-header d-flex align-items-center gap-2">
+        <i class="fa-solid fa-robot" style="color: var(--ai-purple);"></i> AI 症状分析日志
+    </div>
+    <div class="card-body" style="padding: 0;">
+        {% if ais %}
+        <div class="table-wrapper" style="margin: 0; border: none; border-radius: 0;">
+            <table class="table">
+                <thead style="background-color: #f5f3ff;">
+                    <tr>
+                        <th>评估号</th>
+                        <th>评估时间</th>
+                        <th>症状主诉</th>
+                        <th>AI 研判风险</th>
+                        <th>建议就诊科室</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ai in ais %}
+                    <tr>
+                        <td class="text-muted">#{{ ai.id }}</td>
+                        <td>{{ ai.date.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td style="max-width: 250px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"
+                            title="{{ ai.symptoms }}">{{ ai.symptoms }}</td>
+                        <td>
+                            {% if ai.risk_level == 'high' %}
+                            <span style="color: var(--danger); font-weight: 500;"><i
+                                    class="fa-solid fa-arrow-up-right-dots"></i> 高风险</span>
+                            {% elif ai.risk_level == 'medium' %}
+                            <span style="color: var(--warning); font-weight: 500;"><i class="fa-solid fa-minus"></i>
+                                中风险</span>
+                            {% elif ai.risk_level == 'low' %}
+                            <span style="color: var(--success); font-weight: 500;"><i
+                                    class="fa-solid fa-arrow-down-right-dots"></i> 低风险</span>
+                            {% else %}
+                            <span class="text-muted">-</span>
+                            {% endif %}
+                        </td>
+                        <td style="font-weight: 500;">{{ ai.department or '-' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center text-muted" style="padding: 3rem;">
+            <i class="fa-solid fa-layer-group mb-3" style="font-size: 2rem; color: var(--border-color);"></i>
+            <p>暂无AI评估日志</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="text-center mt-4 mb-5">
+    <a href="{{ url_for('student.home') }}" class="btn btn-outline">
+        <i class="fa-solid fa-arrow-left"></i> 返回主页
+    </a>
+</div>
+{% endblock %}

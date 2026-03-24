@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex align-items-center gap-3 mb-4">
+    <div
+        style="background: var(--primary-blue); color: white; width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);">
+        <i class="fa-solid fa-file-waveform"></i>
+    </div>
+    <div>
+        <h1 class="mb-1" style="border: none; padding: 0; text-align: left;">健康档案</h1>
+        <p class="text-muted mb-0">完善您的个人健康信息，有助于医生在就诊时提供更精准的建议。</p>
+    </div>
+</div>
+
+<div class="card" style="max-width: 800px; margin: 0 auto;">
+    <div class="card-header bg-transparent">
+        <i class="fa-solid fa-address-card text-primary"></i> 个人健康信息
+    </div>
+    <div class="card-body">
+        <form method="post" action="{{ url_for('student.health_profile') }}">
+            <div class="row" style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+                <div class="col" style="flex: 1; min-width: 200px;">
+                    <div class="form-group mb-4">
+                        <label for="blood_type" class="form-label">血型</label>
+                        <select id="blood_type" name="blood_type" class="form-control">
+                            <option value="">请选择</option>
+                            <option value="A" {% if profile and profile.blood_type=='A' %}selected{% endif %}>A型
+                            </option>
+                            <option value="B" {% if profile and profile.blood_type=='B' %}selected{% endif %}>B型
+                            </option>
+                            <option value="AB" {% if profile and profile.blood_type=='AB' %}selected{% endif %}>AB型
+                            </option>
+                            <option value="O" {% if profile and profile.blood_type=='O' %}selected{% endif %}>O型
+                            </option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="col" style="flex: 1; min-width: 200px;">
+                    <div class="form-group mb-4">
+                        <label for="height" class="form-label">身高 (cm)</label>
+                        <input type="number" id="height" name="height" class="form-control" step="0.1"
+                            value="{{ profile.height if profile else '' }}">
+                    </div>
+                </div>
+
+                <div class="col" style="flex: 1; min-width: 200px;">
+                    <div class="form-group mb-4">
+                        <label for="weight" class="form-label">体重 (kg)</label>
+                        <input type="number" id="weight" name="weight" class="form-control" step="0.1"
+                            value="{{ profile.weight if profile else '' }}">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group mb-4">
+                <label for="allergies" class="form-label">过敏史</label>
+                <textarea id="allergies" name="allergies" class="form-control" rows="3"
+                    placeholder="如花粉、青霉素等，若无请留空">{{ profile.allergies if profile else '' }}</textarea>
+            </div>
+
+            <div class="form-group mb-4">
+                <label for="medical_history" class="form-label">既往病史</label>
+                <textarea id="medical_history" name="medical_history" class="form-control" rows="3"
+                    placeholder="曾患过的重大疾病、手术史等">{{ profile.medical_history if profile else '' }}</textarea>
+            </div>
+
+            <div class="form-group mb-4">
+                <label for="family_history" class="form-label">家族病史</label>
+                <textarea id="family_history" name="family_history" class="form-control" rows="3"
+                    placeholder="直系亲属（父母、祖父母等）曾患有的重大疾病或遗传病史">{{ profile.family_history if profile else '' }}</textarea>
+            </div>
+
+            <div class="form-group mb-4">
+                <label for="medications" class="form-label">当前用药</label>
+                <textarea id="medications" name="medications" class="form-control" rows="3"
+                    placeholder="目前正在服用的药物名称，如有多种药物，请用逗号分隔">{{ profile.medications if profile else '' }}</textarea>
+            </div>
+
+            <div class="mt-4 pt-3" style="border-top: 1px solid var(--border-color);">
+                <button type="submit" class="btn btn-primary p-3" style="width: 100%; font-size: 1.1rem;">
+                    <i class="fa-solid fa-floppy-disk"></i> 保存健康档案
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="text-center mt-4 mb-5">
+    <a href="{{ url_for('student.home') }}" class="btn btn-outline">
+        <i class="fa-solid fa-arrow-left"></i> 返回主页
+    </a>
+</div>
+{% endblock %}

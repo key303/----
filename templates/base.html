@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校园医疗系统 | AI赋能健康</title>
+    <!-- 引入 Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- 引入 FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 本地样式 -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- 现代导航栏 -->
+    <nav class="navbar glass-effect">
+        <div class="container navbar-container">
+            <a href="/" class="navbar-brand">
+                <i class="fa-solid fa-heart-pulse logo-icon"></i>
+                <span class="logo-text">校园医疗系统</span>
+            </a>
+            
+            <button class="menu-toggle" aria-label="Toggle navigation">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="nav-links">
+                {% if current_user.is_authenticated %}
+                    <ul class="navbar-nav">
+                        {% if current_user.role == 'student' %}
+                            <li><a href="{{ url_for('student.home') }}"><i class="fa-solid fa-house"></i> 学生主页</a></li>
+                            <li><a href="{{ url_for('student.appointment') }}"><i class="fa-regular fa-calendar-check"></i> 挂号预约</a></li>
+                            <li><a href="{{ url_for('ai.diag') }}" class="nav-highlight"><i class="fa-solid fa-robot"></i> 健康自查</a></li>
+                            <li><a href="{{ url_for('student.history') }}"><i class="fa-solid fa-clock-rotate-left"></i> 历史记录</a></li>
+                        {% elif current_user.role == 'doctor' %}
+                            <li><a href="{{ url_for('doctor.home') }}"><i class="fa-solid fa-user-doctor"></i> 医生主页</a></li>
+                        {% elif current_user.role == 'admin' %}
+                            <li><a href="{{ url_for('admin.home') }}"><i class="fa-solid fa-screwdriver-wrench"></i> 管理员主页</a></li>
+                        {% endif %}
+                    </ul>
+                    <div class="nav-user-actions">
+                        <span class="user-greeting">你好, {{ current_user.username }}</span>
+                        <a href="{{ url_for('auth.logout') }}" class="btn btn-outline btn-sm"><i class="fa-solid fa-right-from-bracket"></i> 退出</a>
+                    </div>
+                {% else %}
+                    <div class="nav-guest-actions">
+                        <a href="{{ url_for('auth.login') }}" class="nav-link">登录</a>
+                        <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-sm">注册</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- 闪存消息通知展示 -->
+    <div class="flash-container container">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                <div class="alert alert-info glass-effect fade-in">
+                    <i class="fa-solid fa-circle-info"></i> {{ message }}
+                </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <!-- 主内容区域 -->
+    <main class="main-content">
+        <div class="container fade-in-up">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <!-- 现代页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <i class="fa-solid fa-heart-pulse"></i> 基于Python与人工智能技术的校园医疗系统
+                </div>
+                <div class="footer-copyright">
+                    &copy; 2024 - 2026. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 简单动效与移动端导航栏切换
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.querySelector('.menu-toggle');
+            const navLinks = document.querySelector('.nav-links');
+            
+            if(menuToggle) {
+                menuToggle.addEventListener('click', () => {
+                    navLinks.classList.toggle('active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

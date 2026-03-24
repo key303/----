@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex align-items-center gap-3 mb-4">
+    <div
+        style="background: var(--primary-blue); color: white; width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);">
+        <i class="fa-solid fa-pen-to-square"></i>
+    </div>
+    <div>
+        <h1 class="mb-1" style="border: none; padding: 0; text-align: left;">编辑疾病知识</h1>
+        <p class="text-muted mb-0">修改系统医疗知识库中的已有疾病条目。</p>
+    </div>
+</div>
+
+<div class="card mb-4" style="max-width: 800px; margin: 0 auto; border-top: 4px solid var(--primary-blue);">
+    <div class="card-header bg-transparent border-0 pb-0">
+        <h3 style="font-size: 1.1rem; color: var(--primary-blue); margin-bottom: 0;">
+            <i class="fa-solid fa-file-medical"></i> 知识条目信息
+        </h3>
+    </div>
+    <div class="card-body">
+        <form method="post" action="{{ url_for('admin.edit_knowledge', knowledge_id=knowledge.id) }}">
+            <div class="form-group mb-3">
+                <label for="name" class="form-label text-muted">疾病名称 <span class="text-danger">*</span></label>
+                <input type="text" id="name" name="name" class="form-control" value="{{ knowledge.name }}" required>
+            </div>
+            <div class="form-group mb-3">
+                <label for="category" class="form-label text-muted">所属分类 <span class="text-danger">*</span></label>
+                <select id="category" name="category" class="form-control">
+                    <option value="呼吸系统" {% if knowledge.category=='呼吸系统' %}selected{% endif %}>🫁 呼吸系统</option>
+                    <option value="消化系统" {% if knowledge.category=='消化系统' %}selected{% endif %}>🫘 消化系统</option>
+                    <option value="神经系统" {% if knowledge.category=='神经系统' %}selected{% endif %}>🧠 神经系统</option>
+                    <option value="心血管系统" {% if knowledge.category=='心血管系统' %}selected{% endif %}>❤️ 心血管系统</option>
+                    <option value="内分泌系统" {% if knowledge.category=='内分泌系统' %}selected{% endif %}>🩸 内分泌系统</option>
+                    <option value="皮肤科" {% if knowledge.category=='皮肤科' %}selected{% endif %}>✋ 皮肤科</option>
+                    <option value="五官科" {% if knowledge.category=='五官科' %}selected{% endif %}>👁️ 五官科</option>
+                    <option value="其他" {% if knowledge.category=='其他' %}selected{% endif %}>⚪ 其他</option>
+                </select>
+            </div>
+            <div class="form-group mb-3">
+                <label for="description" class="form-label text-muted">疾病基本描述</label>
+                <textarea id="description" name="description" class="form-control"
+                    rows="3">{{ knowledge.description }}</textarea>
+            </div>
+            <div class="form-group mb-3">
+                <label for="symptoms" class="form-label text-muted">典型症状表现</label>
+                <textarea id="symptoms" name="symptoms" class="form-control"
+                    rows="3">{{ knowledge.symptoms }}</textarea>
+            </div>
+            <div class="form-group mb-3">
+                <label for="causes" class="form-label text-muted">常见病因</label>
+                <textarea id="causes" name="causes" class="form-control" rows="3">{{ knowledge.causes }}</textarea>
+            </div>
+            <div class="form-group mb-3">
+                <label for="prevention" class="form-label text-muted">预防干预措施</label>
+                <textarea id="prevention" name="prevention" class="form-control"
+                    rows="3">{{ knowledge.prevention }}</textarea>
+            </div>
+            <div class="form-group mb-3">
+                <label for="treatment" class="form-label text-muted">推荐治疗方法</label>
+                <textarea id="treatment" name="treatment" class="form-control"
+                    rows="3">{{ knowledge.treatment }}</textarea>
+            </div>
+            <div class="form-group mb-4">
+                <label for="emergency_care" class="form-label text-muted">突发急救指导</label>
+                <textarea id="emergency_care" name="emergency_care" class="form-control"
+                    rows="3">{{ knowledge.emergency_care }}</textarea>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">
+                <i class="fa-solid fa-floppy-disk"></i> 保存修改
+            </button>
+        </form>
+    </div>
+</div>
+
+<div class="text-center mt-4 mb-5">
+    <a href="{{ url_for('admin.manage_knowledge') }}" class="btn btn-outline">
+        <i class="fa-solid fa-arrow-left"></i> 返回知识库管理
+    </a>
+</div>
+{% endblock %}

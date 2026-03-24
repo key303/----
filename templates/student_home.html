@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card mb-4">
+    <div class="card-body">
+        <h1 class="mb-2">欢迎回来, <strong>{{ current_user.username }}</strong></h1>
+        <p class="text-muted">您的健康是我们的首要关切。在这里您可以轻松管理健康档案、进行AI自查和在线预约咨询。</p>
+    </div>
+</div>
+
+<h2 class="mb-4" style="font-size: 1.25rem;">快捷功能</h2>
+
+<div class="features-grid">
+    <a href="{{ url_for('ai.diag') }}" class="feature-card ai-theme">
+        <div class="feature-icon-wrapper">
+            <i class="fa-solid fa-robot"></i>
+        </div>
+        <div class="feature-title">AI健康自查</div>
+        <div class="feature-desc">使用人工智能进行初步症状分析</div>
+    </a>
+
+    <a href="{{ url_for('student.appointment') }}" class="feature-card">
+        <div class="feature-icon-wrapper">
+            <i class="fa-regular fa-calendar-check"></i>
+        </div>
+        <div class="feature-title">挂号预约</div>
+        <div class="feature-desc">在线预约校医面诊时间</div>
+    </a>
+
+    <a href="{{ url_for('student.consultation') }}" class="feature-card">
+        <div class="feature-icon-wrapper">
+            <i class="fa-solid fa-user-doctor"></i>
+        </div>
+        <div class="feature-title">在线咨询</div>
+        <div class="feature-desc">向医生发送图文咨询信息</div>
+    </a>
+
+    <a href="{{ url_for('student.health_profile') }}" class="feature-card">
+        <div class="feature-icon-wrapper">
+            <i class="fa-solid fa-notes-medical"></i>
+        </div>
+        <div class="feature-title">健康档案</div>
+        <div class="feature-desc">查看和管理您的个人健康信息</div>
+    </a>
+
+    <a href="{{ url_for('student.history') }}" class="feature-card">
+        <div class="feature-icon-wrapper">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+        </div>
+        <div class="feature-title">挂号记录</div>
+        <div class="feature-desc">查看过往的挂号与看诊历史</div>
+    </a>
+
+    <a href="{{ url_for('student.consultation_history') }}" class="feature-card">
+        <div class="feature-icon-wrapper">
+            <i class="fa-regular fa-comments"></i>
+        </div>
+        <div class="feature-title">咨询记录</div>
+        <div class="feature-desc">查看医生回复和历史咨询对话</div>
+    </a>
+</div>
+
+{% if answer %}
+<div class="card mt-4" style="border-color: var(--ai-purple);">
+    <div class="card-header bg-transparent d-flex align-items-center gap-2"
+        style="color: var(--ai-purple); border-bottom: none;">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> AI 智能分析结果
+    </div>
+    <div class="card-body">
+        <div class="ai-result-box">
+            <div class="ai-question">
+                <i class="fa-regular fa-circle-question" style="color: var(--primary-blue);"></i>
+                您输入的问题：{{ question }}
+            </div>
+            <div class="ai-answer">
+                <p>{{ answer }}</p>
+                <div class="mt-4 pt-3"
+                    style="border-top: 1px dashed var(--border-color); font-size: 0.85rem; color: var(--text-muted);">
+                    <i class="fa-solid fa-circle-info"></i> 说明: AI分析仅供参考，不作为最终医疗诊断。若症状严重，请及时预约校医或前往医院就诊。
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
