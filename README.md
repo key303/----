@@ -100,10 +100,6 @@ python app.py
 
 ## AI模型配置
 
-### ChatGPT
-- 支持的模型：gpt-3.5-turbo, gpt-4等
-- API文档：https://platform.openai.com/docs
-
 ### 阿里千问
 - 支持的模型：qwen-turbo, qwen-plus, qwen-max等
 - API文档：https://help.aliyun.com/zh/dashscope/
