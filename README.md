@@ -34,14 +34,7 @@ pip install -r requirements.txt
 
 ### 2. 配置环境变量
 
-系统支持两种AI模型：ChatGPT和阿里千问。可以通过设置环境变量来选择使用哪种模型。
-
-#### 使用ChatGPT
-```bash
-set AI_SERVICE_TYPE=chatgpt
-set OPENAI_API_KEY=your_openai_api_key
-set OPENAI_MODEL=gpt-3.5-turbo
-```
+系统支持模型：阿里千问。可以通过设置环境变量来选择使用哪种模型。
 
 #### 使用阿里千问
 ```bash
@@ -153,7 +146,7 @@ python app.py
 - 数据库：SQLite
 - ORM：SQLAlchemy
 - 认证：Flask-Login
-- AI模型：ChatGPT/阿里千问
+- AI模型：阿里千问
 - 机器学习：scikit-learn
 
 ## 许可证
