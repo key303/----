@@ -32,9 +32,9 @@ class AIService:
 class AliyunQwenService(AIService):
     """阿里通义千问API服务实现"""
 
-    API_URL = "https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation"
+    API_URL = "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions"
 
-    def __init__(self, api_key: str, model: str = "qwen-turbo"):
+    def __init__(self, api_key: str, model: str = "deepseek-v4-flash"):
         super().__init__(api_key)
         self.model = model
 
@@ -47,8 +47,8 @@ class AliyunQwenService(AIService):
 
         data = {
             "model": self.model,
-            "input": {"messages": messages},
-            "parameters": {"temperature": temperature, "result_format": "message"}
+            "messages": messages,
+            "temperature": temperature
         }
 
         try:
@@ -223,7 +223,7 @@ def get_ai_service() -> Optional[AIService]:
     return _ai_service
 
 
-def init_ai_service(api_key: str = None, model: str = "qwen-turbo") -> None:
+def init_ai_service(api_key: str = None, model: str = "deepseek-v4-flash") -> None:
     """初始化全局AI服务实例"""
     global _ai_service
     api_key = api_key or os.getenv("ALIYUN_API_KEY")

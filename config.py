@@ -12,4 +12,4 @@ class Config:
 
     # 阿里通义API配置
     ALIYUN_API_KEY = os.getenv('ALIYUN_API_KEY', '')
-    ALIYUN_MODEL = os.getenv('ALIYUN_MODEL', 'qwen-turbo')
+    ALIYUN_MODEL = os.getenv('ALIYUN_MODEL', 'deepseek-v4-flash')

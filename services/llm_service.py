@@ -1,13 +1,11 @@
 # 统一管理大模型调用，提供配置
-import dashscope
+import requests
 from config import Config
 
 def init_llm():
-    """在Flask启动时调用一次，设置api_key"""
+    """在Flask启动时调用一次，检查api_key"""
     if not Config.ALIYUN_API_KEY:
         print("[WARN] No ALIYUN_API_KEY configured")
-    else:
-        dashscope.api_key = Config.ALIYUN_API_KEY
 
 def chat_with_model(messages: list[dict]) -> str:
     """调用大模型进行对话
@@ -21,10 +19,31 @@ def chat_with_model(messages: list[dict]) -> str:
     if not Config.ALIYUN_API_KEY:
         raise ValueError("No ALIYUN_API_KEY configured")
 
-    response = dashscope.Generation.call(
-        model=Config.ALIYUN_MODEL,
-        messages=messages,
-    )
-    print(f"raw response: {response}")
-    answer = response["output"]["choices"][0]["message"]["content"]
-    return answer
+    headers = {
+        "Authorization": f"Bearer {Config.ALIYUN_API_KEY}",
+        "Content-Type": "application/json"
+    }
+
+    data = {
+        "model": Config.ALIYUN_MODEL,
+        "messages": messages
+    }
+    
+    API_URL = "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions"
+    
+    # 强制不使用本地代理
+    proxies = {"http": None, "https": None}
+    
+    response = requests.post(API_URL, headers=headers, json=data, timeout=30, proxies=proxies)
+    response.raise_for_status()
+    result = response.json()
+    
+    print(f"raw response: {result}")
+    
+    # 解析OpenAI标准格式响应
+    try:
+        answer = result["choices"][0]["message"]["content"]
+        return answer
+    except (KeyError, IndexError) as e:
+        print(f"解析响应失败: {e}")
+        return "抱歉，模型返回格式异常"

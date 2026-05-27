@@ -2,7 +2,7 @@
 
 ## 系统简介
 
-这是一个基于Flask的校园医疗服务系统，提供学生健康管理、预约挂号、在线咨询、AI智能诊断等功能。
+这是一个基于python的校园医疗服务系统，提供学生健康管理、预约挂号、在线咨询、AI智能诊断等功能。
 
 ## 功能特性
 
@@ -40,7 +40,7 @@ pip install -r requirements.txt
 ```bash
 set AI_SERVICE_TYPE=qwen
 set QWEN_API_KEY=your_qwen_api_key
-set QWEN_MODEL=qwen-turbo
+set QWEN_MODEL=deepseek-v4-flash
 ```
 
 ### 3. 初始化数据库
@@ -151,4 +151,4 @@ python app.py
 
 ## 许可证
 
-本项目仅供学习使用。
+本项目仅供学习使用，禁止用于商业用途。
